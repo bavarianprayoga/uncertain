@@ -1,7 +1,6 @@
-streamlit
-plotly
-pandas
-numpy
+arch==9.0.0
 lightgbm
+matplotlib
+numpy
+pandas
 scikit-learn
-requests
