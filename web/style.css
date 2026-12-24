@@ -1,0 +1,152 @@
+/* Every UI color is a neutral grey: the forecast is the only color on the page. */
+@font-face {
+  font-family: "Plus Jakarta Sans";
+  src: url(font.woff2) format("woff2");
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: light dark;
+  --bg: light-dark(#e4e4e4, #191919);
+  --text: light-dark(#161616, #ececec);
+  --soft: light-dark(#525252, #a6a6a6);
+  --line: light-dark(#bcbcbc, #3d3d3d);
+  --grid: light-dark(#d0d0d0, #2e2e2e);
+  --fill: light-dark(#161616, #ececec);
+  --on-fill: light-dark(#f4f4f4, #161616);
+  --blue: light-dark(#2f6fdb, #5b93f0);
+  --wash: light-dark(rgb(47 111 219 / 0.3), rgb(91 147 240 / 0.35));
+}
+
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font: 400 1rem/1.5 "Plus Jakarta Sans", system-ui, sans-serif;
+  word-spacing: 0.12em; /* the font's own spaces are very narrow */
+}
+
+main {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.5rem;
+  max-width: 100rem;
+  margin: auto;
+  padding: 1.25rem 1rem 2rem;
+}
+
+h1, h2 { font-size: 2.5rem; font-weight: 800; letter-spacing: -0.035em; line-height: 1; }
+h3 { font-size: 1rem; font-weight: 700; }
+a { color: inherit; text-underline-offset: 0.2em; }
+:focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
+
+/* viewer */
+.viewer { display: flex; flex-direction: column; }
+#outcome { margin-top: 0.5rem; color: var(--soft); font-size: 0.9375rem; }
+.stage { position: relative; flex: 1; min-height: max(20rem, 50svh); margin-top: 1rem; cursor: ew-resize; touch-action: pan-y; user-select: none; }
+#chart { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+#chart text { fill: var(--soft); font-size: 0.8125rem; font-variant-numeric: tabular-nums; }
+#chart .day { fill: var(--text); font-size: 0.875rem; }
+#chart .day tspan { font-weight: 700; }
+#chart .grid { stroke: var(--grid); }
+#chart .before { fill: none; stroke: var(--soft); stroke-width: 2; stroke-linejoin: round; }
+#chart .after { fill: none; stroke: var(--blue); stroke-width: 3; stroke-linejoin: round; }
+#chart .likely { fill: var(--wash); }
+#chart .now { fill: var(--text); }
+#chart .end { fill: var(--blue); }
+
+#split { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.handle { position: absolute; width: 2px; margin-left: -1px; background: var(--text); pointer-events: none; }
+.handle::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 2.25rem;
+  height: 2.25rem;
+  translate: -50% 50%;
+  border-radius: 50%;
+  background: #fff url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23161616' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='m9 7-5 5 5 5M15 7l5 5-5 5'/></svg>") center / 1.25rem no-repeat;
+  box-shadow: 0 1px 4px #0006;
+}
+#split:focus-visible + .handle::after { outline: 3px solid var(--text); outline-offset: 2px; }
+
+/* controls */
+.controls { display: grid; gap: 1rem; align-content: start; }
+.controls label, legend { font-size: 0.9375rem; font-weight: 600; }
+button, input, select { font: inherit; color: inherit; word-spacing: inherit; }
+select, input[type="number"], input[type="date"] {
+  display: block;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-top: 0.25rem;
+  padding: 0 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  font-weight: 400;
+}
+select {
+  appearance: none;
+  background: url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23888' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'><path d='m6 9 6 6 6-6'/></svg>") right 0.75rem center / 1rem no-repeat var(--bg);
+}
+
+fieldset { display: flex; padding: 0; border: 0; }
+legend { margin-bottom: 0.25rem; padding: 0; }
+.controls fieldset label { position: relative; flex: 1; margin-left: -1px; font-weight: 400; text-align: center; cursor: pointer; }
+.controls fieldset label:first-of-type { margin-left: 0; }
+fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
+fieldset span { display: block; padding: 0.5rem 0; border: 1px solid var(--line); white-space: nowrap; }
+fieldset label:first-of-type span { border-radius: 4px 0 0 4px; }
+fieldset label:last-of-type span { border-radius: 0 4px 4px 0; }
+fieldset :checked + span { position: relative; border-color: var(--text); background: var(--grid); }
+fieldset :focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
+
+.buttons { display: flex; flex-wrap: wrap; gap: 0.625rem; }
+.buttons button {
+  min-height: 2.75rem;
+  padding: 0 1.125rem;
+  border: 1px solid var(--text);
+  border-radius: 4px;
+  background: none;
+  font-weight: 600;
+  cursor: pointer;
+}
+.buttons .primary { background: var(--fill); color: var(--on-fill); }
+.buttons button:hover { opacity: 0.8; }
+
+/* track record */
+.record { transition: opacity 0.2s; }
+.record.busy { opacity: 0.4; }
+#periods { color: var(--soft); font-size: 0.9375rem; }
+#years { position: relative; display: flex; gap: 0.5rem; height: 5rem; margin: 0.75rem 0 1.5rem; padding: 0; list-style: none; }
+#years::after { content: ""; position: absolute; inset: auto 0 calc(var(--target) * 100%); height: 2px; background: var(--text); }
+#years li { position: relative; flex: 1; }
+#years li::before { content: ""; position: absolute; inset: auto 0 0; height: calc(var(--held) * 100%); background: var(--soft); opacity: 0.5; }
+#years span { position: absolute; top: calc(100% + 0.25rem); left: 50%; translate: -50%; color: var(--soft); font-size: 0.8125rem; }
+
+footer { font-size: 0.875rem; color: var(--soft); }
+
+@media (max-width: 40rem) {
+  #outcome { min-height: 3em; } /* two lines, so the chart stays put while dragging */
+  #years { gap: 0.25rem; }
+  #years li:not(:nth-child(4n + 1)) span { display: none; }
+}
+
+@media (min-width: 56rem) {
+  main {
+    grid-template: "header viewer" auto "controls viewer" 1fr "footer record" auto / 19rem minmax(0, 1fr);
+    column-gap: 3rem;
+    min-height: 100svh;
+    padding: 2rem 2.5rem;
+  }
+  header { grid-area: header; }
+  .viewer { grid-area: viewer; }
+  .stage { min-height: 22rem; }
+  .controls { grid-area: controls; }
+  .record { grid-area: record; }
+  footer { grid-area: footer; align-self: end; }
+}

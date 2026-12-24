@@ -22,3 +22,6 @@ borderColor = "#3d3d3d"
 
 [client]
 toolbarMode = "minimal"
+
+[server]
+showEmailPrompt = false

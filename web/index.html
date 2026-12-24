@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Uncertain: how far could a currency move?</title>
+<meta name="description" content="Shows how far an exchange rate is likely to move, and how often ranges like it have held since 2010.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><path d='M0 7h7v2H0z' fill='%23888'/><path d='M7 8l9-7v14z' fill='%232f6fdb'/></svg>">
+<link rel="preload" href="font.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.js"></script>
+</head>
+<body>
+<main>
+  <header>
+    <h1>Uncertain</h1>
+  </header>
+
+  <section class="viewer" aria-label="Forecast">
+    <div role="status">
+      <h2 id="range">&nbsp;</h2>
+      <p id="outcome">&nbsp;</p>
+    </div>
+    <div class="stage" id="stage">
+      <svg id="chart" aria-hidden="true"></svg>
+      <input type="range" id="split" step="1" aria-label="Day of the forecast">
+      <div class="handle" id="handle" aria-hidden="true" hidden></div>
+    </div>
+  </section>
+
+  <section class="controls" aria-label="Controls">
+    <label>Amount <input type="number" id="amount" min="1" step="any" value="1000" inputmode="decimal"></label>
+    <label>From <select id="base"></select></label>
+    <label>To <select id="quote"></select></label>
+    <fieldset id="days"><legend>Time frame</legend></fieldset>
+    <fieldset id="confidence"><legend>Confidence</legend></fieldset>
+    <label>Day <input type="date" id="day"></label>
+    <div class="buttons">
+      <button type="button" class="primary" id="random">Random day</button>
+      <button type="button" id="latest">Latest day</button>
+    </div>
+  </section>
+
+  <section class="record" id="record" aria-label="Track record">
+    <h3 id="held">&nbsp;</h3>
+    <p id="periods">&nbsp;</p>
+    <ol id="years"></ol>
+  </section>
+
+  <footer>
+    <p id="offline" hidden></p>
+    <p>European Central Bank rates via <a href="https://frankfurter.dev">Frankfurter</a>. <a href="https://github.com/bavarianprayoga/uncertain">Source on GitHub</a>.</p>
+  </footer>
+</main>
+</body>
+</html>
