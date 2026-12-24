@@ -33,6 +33,15 @@ An 80% range should hold about 80% of the time, in calm and volatile markets ali
 - **Predicting direction didn't work.** Tested on days it had never seen, LightGBM got the direction right 50.8% of the time. Its average error was worse than saying "no change" for all 27 currencies.
 - **Some currencies are harder.** The Malaysian ringgit and the Chinese yuan are the weakest. The site shows the track record for each pair, so you can judge for yourself.
 
+## Can a neural network do better?
+
+Barely. [This notebook](gru_ranges.ipynb) puts a GRU, a small neural network with a memory, through the same test in two ways:
+
+- **Replacing GARCH failed.** The network scored worse at every time frame, and the gap grew the further ahead it looked.
+- **Correcting GARCH helped a little.** Here the network starts from GARCH's range and learns how far to move each end. On 26 pairs against the euro that it was never trained on, it was about 0.15% better one day ahead: clearly better for 13 pairs and clearly worse for none. Further ahead, the advantage fades.
+
+A gain that small isn't worth the extra networks, so the site keeps GARCH.
+
 ## How it's tested
 
 Every range is built using only what was known on that day: the model is refitted each January on earlier data, then used for the year ahead. The notebook also replaces the "future" with random numbers and confirms that no earlier range changes. For all 378 pairs, the share of ranges that held on the site is within 0.2 percentage points of the Python version.
@@ -44,8 +53,9 @@ That check is there because of a mistake in the first version of this project, w
 | File | What it does |
 |---|---|
 | `web/` | The site. `web/model.js` is the same model as `model.py`, in JavaScript |
-| `model.py` | Builds and tests the ranges, for the notebook |
+| `model.py` | Builds and tests the ranges, for the notebooks |
 | `currency_ranges.ipynb` | The full test, with results |
+| `gru_ranges.ipynb` | The neural network test, with results |
 | `data/ecb_rates.csv` | Daily rates against the euro, April 2005 to December 2026 |
 
 Rates come from the European Central Bank, via [Frankfurter](https://frankfurter.dev). Rates between two other currencies are calculated from their euro rates. These are reference rates, not what a bank or card would charge. This is a learning project, not financial advice.
