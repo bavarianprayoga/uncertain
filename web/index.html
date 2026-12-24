@@ -14,6 +14,7 @@
 <main>
   <header>
     <h1>Uncertain</h1>
+    <button type="button" class="link" id="guide-open">Guide</button>
   </header>
 
   <section class="viewer" aria-label="Forecast">
@@ -52,5 +53,50 @@
     <p>European Central Bank rates via <a href="https://frankfurter.dev">Frankfurter</a>. <a href="https://github.com/bavarianprayoga/uncertain">Source on GitHub</a>.</p>
   </footer>
 </main>
+
+<dialog id="guide" aria-labelledby="guide-title">
+  <div class="guide">
+    <header>
+      <h2 id="guide-title">Guide</h2>
+      <button type="button" class="link" id="guide-close">Close</button>
+    </header>
+
+    <p>Nobody can reliably say whether a rate will go up or down. This shows how far it's likely to move.</p>
+
+    <h3>The chart</h3>
+    <dl>
+      <dt><svg viewBox="0 0 32 20"><path d="M1 10C6 5 18 2 31 1V19C18 18 6 15 1 10Z" fill="var(--wash)"/></svg>Blue shape</dt>
+      <dd>Where the rate is likely to be. It gets wider because the further ahead you look, the harder it is to know.</dd>
+      <dt><svg viewBox="0 0 32 20"><path d="M1 15L9 8L17 14L25 7" stroke="var(--blue)" stroke-width="3"/><circle cx="26" cy="7" r="5" fill="var(--blue)"/></svg>Blue line</dt>
+      <dd>What really happened next, if the day is in the past. The dot is where the rate stood when the time was up.</dd>
+      <dt><svg viewBox="0 0 32 20"><path d="M1 14L9 6L17 12L31 5" stroke="var(--soft)" stroke-width="2"/></svg>Grey line</dt>
+      <dd>The rate up to the day of the forecast.</dd>
+      <dt><svg viewBox="0 0 32 20"><path d="M16 0V20" stroke="var(--text)" stroke-width="2"/></svg>Upright line</dt>
+      <dd>The day of the forecast. Drag it back to see what the forecast would have been on an earlier day.</dd>
+      <dt>Big numbers</dt>
+      <dd>The two ends of the blue shape: what your amount is likely to be worth when the time is up.</dd>
+    </dl>
+
+    <h3>The choices</h3>
+    <dl>
+      <dt>Time frame</dt>
+      <dd>How far ahead to look.</dd>
+      <dt>Confidence</dt>
+      <dd>How often the range should be right. At 80%, about 8 in 10 should hold and 2 in 10 should miss. More confidence means a wider range.</dd>
+    </dl>
+
+    <h3>The track record</h3>
+    <dl>
+      <dt>Ranges held</dt>
+      <dd>The model made a range for every trading day since 2010, using only what was known at the time. This is how often the rate ended up inside. The closer to your confidence, the better.</dd>
+      <dt>Calm, Normal, Volatile</dt>
+      <dd>The same test, split by how much the rate had been jumping around in the 20 trading days before. A good range holds about equally often in all three.</dd>
+      <dt><svg viewBox="0 0 32 20"><path d="M2 20V6H9V20ZM12 20V3H19V20ZM22 20V8H29V20Z" fill="var(--soft)" opacity="0.5"/><path d="M0 6H32" stroke="var(--text)" stroke-width="2"/></svg>Bars</dt>
+      <dd>The same test, year by year. The line across is your confidence.</dd>
+    </dl>
+
+    <p>These are the European Central Bank's daily rates. A bank or card will charge a bit more. This isn't financial advice.</p>
+  </div>
+</dialog>
 </body>
 </html>

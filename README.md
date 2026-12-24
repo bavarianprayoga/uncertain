@@ -8,7 +8,7 @@ How far could a currency move?
 
 Nobody can reliably say which way an exchange rate will go. But it is possible to say **how far it is likely to move**, and to check how often that turns out right.
 
-Pick any two of 29 currencies, an amount and a time frame. The app shows the range the rate is likely to end up in, and how often ranges like it have held for that pair since 2010. Drag the line back to any earlier day to see the range it would have given then, and what really happened.
+Pick any two of 29 currencies, an amount and a time frame. The site shows the range the rate is likely to end up in, and how often ranges like it have held for that pair since 2010. Drag the line back to any earlier day to see the range it would have given then, and what really happened.
 
 ![The line dragged back to November 2026: the likely range for 1,000 euros in US dollars, and what happened next](images/app.png)
 
@@ -22,13 +22,6 @@ python3 -m http.server -d web
 
 Then open http://localhost:8000. Everything is calculated in your browser. It fetches the latest European Central Bank rates when it opens, and falls back to the saved ones if it can't.
 
-There is also a version in Python, made with Streamlit:
-
-```
-pip install -r requirements.txt
-streamlit run app.py
-```
-
 ## Does it work?
 
 An 80% range should hold about 80% of the time, in calm and volatile markets alike. The [notebook](currency_ranges.ipynb) tests this on every trading day since 2010, for 28 currencies against the US dollar.
@@ -38,7 +31,7 @@ An 80% range should hold about 80% of the time, in calm and volatile markets ali
 - **Ranges that adapt to recent volatility hold up.** Split by currency, time frame and market mood, 88% of GARCH's results landed between 75% and 85%. For a fixed-width range, only 29% did.
 - **GARCH is only slightly better than a much simpler method.** Against a weighted average of recent moves, it was clearly better in 43 of 84 comparisons and worse in 5, but the typical gain is under 1%.
 - **Predicting direction didn't work.** Tested on days it had never seen, LightGBM got the direction right 50.8% of the time. Its average error was worse than saying "no change" for all 28 currencies.
-- **Some currencies are harder.** The Malaysian ringgit and the Chinese yuan are the weakest. The app shows the track record for each pair, so you can judge for yourself.
+- **Some currencies are harder.** The Malaysian ringgit and the Chinese yuan are the weakest. The site shows the track record for each pair, so you can judge for yourself.
 
 ## How it's tested
 
@@ -51,8 +44,7 @@ That check is there because of a mistake in the first version of this project, w
 | File | What it does |
 |---|---|
 | `web/` | The site. `web/model.js` is the same model as `model.py`, in JavaScript |
-| `app.py` | The Streamlit version |
-| `model.py` | Builds and tests the ranges, for the Streamlit version and the notebook |
+| `model.py` | Builds and tests the ranges, for the notebook |
 | `currency_ranges.ipynb` | The full test, with results |
 | `data/ecb_rates.csv` | Daily rates against the euro, April 2005 to December 2026 |
 

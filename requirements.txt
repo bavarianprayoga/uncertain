@@ -4,7 +4,4 @@ lightgbm
 matplotlib
 numpy
 pandas
-plotly
-requests
 scikit-learn
-streamlit

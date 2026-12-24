@@ -325,6 +325,10 @@ $('random').addEventListener('click', () => {
 });
 $('latest').addEventListener('click', () => goTo(settings.last));
 
+$('guide-open').addEventListener('click', () => $('guide').showModal());
+$('guide-close').addEventListener('click', () => $('guide').close());
+$('guide').addEventListener('click', ({ target }) => { if (target === $('guide')) $('guide').close(); }); // outside the box
+
 euroRates = await loadSaved();
 changeSettings();
 new ResizeObserver(draw).observe(stage);

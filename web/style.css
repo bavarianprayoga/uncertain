@@ -43,6 +43,9 @@ h3 { font-size: 1rem; font-weight: 700; }
 a { color: inherit; text-underline-offset: 0.2em; }
 :focus-visible { outline: 2px solid var(--text); outline-offset: 3px; }
 
+header { display: flex; align-items: baseline; justify-content: space-between; }
+.link { margin: -0.625rem 0; padding: 0.625rem 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+
 /* viewer */
 .viewer { display: flex; flex-direction: column; }
 #outcome { margin-top: 0.5rem; color: var(--soft); font-size: 0.9375rem; }
@@ -130,7 +133,32 @@ fieldset :focus-visible + span { outline: 2px solid var(--text); outline-offset:
 
 footer { font-size: 0.875rem; color: var(--soft); }
 
+/* guide */
+dialog {
+  width: min(48rem, 100% - 2rem);
+  max-height: calc(100dvh - 2rem);
+  margin: auto;
+  padding: 0;
+  border: 1px solid var(--line);
+  border-radius: 4px;
+  background: var(--bg);
+  color: inherit;
+}
+dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+html:has(dialog[open]) { overflow: hidden; }
+.guide { padding: 0 1.5rem 1.5rem; }
+.guide header { position: sticky; top: 0; padding: 1.5rem 0 1rem; background: var(--bg); }
+.guide h2 { font-size: 1.75rem; }
+.guide h3 { margin: 1.75rem 0 0.75rem; }
+.guide dl { display: grid; grid-template-columns: 9.5rem 1fr; gap: 0.75rem 1rem; }
+.guide dt { font-weight: 600; }
+.guide dd { margin: 0; }
+.guide dl + p { margin-top: 1.75rem; color: var(--soft); font-size: 0.875rem; }
+.guide svg { width: 2rem; height: 1.25rem; margin-right: 0.5rem; vertical-align: -0.25rem; fill: none; }
+
 @media (max-width: 40rem) {
+  .guide dl { grid-template-columns: 1fr; gap: 0; }
+  .guide dd + dt { margin-top: 0.875rem; }
   #outcome { min-height: 3em; } /* two lines, so the chart stays put while dragging */
   #years { gap: 0.25rem; }
   #years li:not(:nth-child(4n + 1)) span { display: none; }
@@ -143,7 +171,7 @@ footer { font-size: 0.875rem; color: var(--soft); }
     min-height: 100svh;
     padding: 2rem 2.5rem;
   }
-  header { grid-area: header; }
+  main > header { grid-area: header; }
   .viewer { grid-area: viewer; }
   .stage { min-height: 22rem; }
   .controls { grid-area: controls; }
