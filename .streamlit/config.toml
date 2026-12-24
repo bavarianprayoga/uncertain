@@ -1,0 +1,24 @@
+[theme]
+font = "'Plus Jakarta Sans':https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400..800&display=swap, sans-serif"
+headingFontSizes = ["2.5rem", "2.5rem"]
+headingFontWeights = [800, 800]
+baseRadius = "4px"
+buttonRadius = "4px"
+linkUnderline = true
+
+[theme.light]
+primaryColor = "#161616"
+backgroundColor = "#e4e4e4"
+secondaryBackgroundColor = "#e4e4e4"
+textColor = "#161616"
+borderColor = "#bcbcbc"
+
+[theme.dark]
+primaryColor = "#ececec"
+backgroundColor = "#191919"
+secondaryBackgroundColor = "#191919"
+textColor = "#ececec"
+borderColor = "#3d3d3d"
+
+[client]
+toolbarMode = "minimal"

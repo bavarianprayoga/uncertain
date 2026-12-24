@@ -1,6 +1,10 @@
 arch==9.0.0
+jupyter
 lightgbm
 matplotlib
 numpy
 pandas
+plotly
+requests
 scikit-learn
+streamlit
