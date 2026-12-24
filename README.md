@@ -13,8 +13,26 @@ This project builds ranges that should contain the future USD/IDR rate 80% of th
 ![How often the 80% range held in calm, normal and volatile periods](images/how_often_ranges_held.png)
 
 - **Ranges that adapt to recent volatility hold up.** GARCH's 80% range held between 78% and 85% of the time, in calm and volatile periods alike. A fixed-width range swung between 73% and 94%.
-- **GARCH only ties a much simpler method.** It beats the fixed range by 6-10% on a score that rewards narrow ranges and punishes misses. Against a weighted average of recent moves, there is no clear difference.
+- **For the rupiah, GARCH only ties a much simpler method.** It beats the fixed range by 6-10% on a score that rewards narrow ranges and punishes misses. Against a weighted average of recent moves, there is no clear difference.
 - **Predicting direction didn't work.** Tested on days it had never seen, LightGBM got the direction right 51.8% of the time. Always guessing "up" got 52.3%.
+
+### Other currencies
+
+The same code, unchanged, on eight more currencies against the US dollar. Each entry is the lowest and highest share of days the 80% range held, across calm, normal and volatile periods and 1, 5 and 10 trading days ahead. Closer to 80% is better.
+
+| | Fixed | Weighted average | GARCH |
+|---|---|---|---|
+| **Indonesian rupiah** | 73-94% | 76-86% | 78-85% |
+| Euro | 77-93% | 74-84% | 79-82% |
+| Japanese yen | 74-94% | 73-85% | 79-83% |
+| British pound | 76-90% | 71-88% | 76-85% |
+| Singapore dollar | 72-92% | 73-86% | 77-84% |
+| Australian dollar | 77-93% | 74-87% | 77-85% |
+| Turkish lira | 69-98% | 69-85% | 74-85% |
+| Malaysian ringgit | 65-94% | 71-88% | 70-89% |
+| Hong Kong dollar | 54-94% | 78-83% | 76-85% |
+
+Outside the rupiah, GARCH beat the weighted average in 12 of 24 comparisons, but typically by only 1%. It lost in 2, both for the ringgit, and the rest were too close to call.
 
 ## How it's tested
 
@@ -33,6 +51,6 @@ jupyter notebook usd_idr_garch.ipynb
 
 ## Data
 
-`data/usd_idr_ecb.csv` holds daily USD/IDR rates from April 2005 to December 2026. Source: European Central Bank, via [Frankfurter](https://frankfurter.dev). The ECB publishes rates against the euro, so USD/IDR is calculated from EUR/IDR and EUR/USD.
+`data/usd_idr_ecb.csv` holds daily USD/IDR rates from April 2005 to December 2026, and `data/usd_others_ecb.csv` holds the other eight currencies. Source: European Central Bank, via [Frankfurter](https://frankfurter.dev). The ECB publishes rates against the euro, so the dollar rates are calculated from two euro rates, such as EUR/IDR and EUR/USD.
 
 These are reference rates, not what a bank or card would charge. This is a learning project, not financial advice.
