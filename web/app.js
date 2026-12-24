@@ -3,7 +3,7 @@ import { nextTradingDays } from './model.js';
 const CURRENCIES = {
   AUD: 'Australian dollar', BRL: 'Brazilian real', CAD: 'Canadian dollar', CHF: 'Swiss franc', CNY: 'Chinese yuan',
   CZK: 'Czech koruna', DKK: 'Danish krone', EUR: 'Euro', GBP: 'British pound', HKD: 'Hong Kong dollar',
-  HUF: 'Hungarian forint', IDR: 'Indonesian rupiah', ILS: 'Israeli shekel', INR: 'Indian rupee', JPY: 'Japanese yen',
+  HUF: 'Hungarian forint', IDR: 'Indonesian rupiah', INR: 'Indian rupee', JPY: 'Japanese yen',
   KRW: 'South Korean won', MXN: 'Mexican peso', MYR: 'Malaysian ringgit', NOK: 'Norwegian krone',
   NZD: 'New Zealand dollar', PHP: 'Philippine peso', PLN: 'Polish zloty', RON: 'Romanian leu', SEK: 'Swedish krona',
   SGD: 'Singapore dollar', THB: 'Thai baht', TRY: 'Turkish lira', USD: 'US dollar', ZAR: 'South African rand',
