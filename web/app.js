@@ -325,7 +325,10 @@ $('random').addEventListener('click', () => {
 });
 $('latest').addEventListener('click', () => goTo(settings.last));
 
-$('guide-open').addEventListener('click', () => $('guide').showModal());
+$('guide-open').addEventListener('click', () => {
+  $('guide').showModal();
+  $('guide').scrollTop = 0;
+});
 $('guide-close').addEventListener('click', () => $('guide').close());
 $('guide').addEventListener('click', ({ target }) => { if (target === $('guide')) $('guide').close(); }); // outside the box
 

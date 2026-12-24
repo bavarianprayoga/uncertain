@@ -101,11 +101,12 @@ fieldset { display: flex; padding: 0; border: 0; }
 legend { margin-bottom: 0.25rem; padding: 0; }
 .controls fieldset label { position: relative; flex: 1; margin-left: -1px; font-weight: 400; text-align: center; cursor: pointer; }
 .controls fieldset label:first-of-type { margin-left: 0; }
+.controls fieldset label:has(:checked) { z-index: 1; } /* neighbours share a border, so the chosen one goes on top */
 fieldset input { position: absolute; inset: 0; opacity: 0; cursor: pointer; }
 fieldset span { display: block; padding: 0.5rem 0; border: 1px solid var(--line); white-space: nowrap; }
 fieldset label:first-of-type span { border-radius: 4px 0 0 4px; }
 fieldset label:last-of-type span { border-radius: 0 4px 4px 0; }
-fieldset :checked + span { position: relative; border-color: var(--text); background: var(--grid); }
+fieldset :checked + span { border-color: var(--text); background: var(--grid); }
 fieldset :focus-visible + span { outline: 2px solid var(--text); outline-offset: 2px; }
 
 .buttons { display: flex; flex-wrap: wrap; gap: 0.625rem; }
@@ -135,7 +136,14 @@ footer { font-size: 0.875rem; color: var(--soft); }
 
 /* guide */
 dialog {
+  /* Browsers stop treating it as a popup once it starts to close, so it stays on top by itself while it fades out. */
+  display: block;
+  position: fixed;
+  inset: 0;
+  z-index: 2;
+  overflow: auto;
   width: min(48rem, 100% - 2rem);
+  max-width: none;
   max-height: calc(100dvh - 2rem);
   margin: auto;
   padding: 0;
@@ -143,8 +151,13 @@ dialog {
   border-radius: 4px;
   background: var(--bg);
   color: inherit;
+  box-shadow: 0 0 0 100vmax rgb(0 0 0 / 0.5);
+  visibility: hidden;
+  opacity: 0;
+  transition: opacity 0.2s, visibility 0.2s;
 }
-dialog::backdrop { background: rgb(0 0 0 / 0.5); }
+dialog[open] { visibility: visible; opacity: 1; transition: opacity 0.2s; }
+dialog::backdrop { background: none; } /* the shadow darkens the page instead, so both fade together */
 html:has(dialog[open]) { overflow: hidden; }
 .guide { padding: 0 1.5rem 1.5rem; }
 .guide header { position: sticky; top: 0; padding: 1.5rem 0 1rem; background: var(--bg); }
